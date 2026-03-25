@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PowerPoint & Word | Guia de Produtividade</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0a0c14;
+      --card: #1e2430;
+      --powerpoint: #d83b01;
+      --word: #2b5797;
+      --accent: #ffb900;
+      --text: #f0f0f0;
+      --muted: #b2bec3;
+      --success: #107c10;
+    }
+
+    * { 
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+      background: radial-gradient(circle at 30% 10%, #2d3436, var(--bg) 80%);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Partículas */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 25s infinite linear;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-40px) rotate(180deg); }
+    }
+
+    /* Cabeçalho */
+    header {
+      padding: 4rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, rgba(216, 59, 1, 0.2), rgba(43, 87, 151, 0.2), transparent 70%);
+      z-index: -1;
+    }
+
+    .glitch {
+      position: relative;
+      font-size: 3rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-shadow: 0.05em 0 0 var(--powerpoint),
+                  -0.025em -0.05em 0 var(--word),
+                  0.025em 0.05em 0 var(--accent);
+      animation: glitch 3s infinite;
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      2% { transform: translate(-2px, 2px); }
+      4% { transform: translate(-2px, -2px); }
+      6% { transform: translate(2px, 2px); }
+      8% { transform: translate(2px, -2px); }
+      10% { transform: translate(0); }
+      100% { transform: translate(0); }
+    }
+
+    header p {
+      max-width: 800px;
+      margin: 2rem auto;
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+
+    .typed-text {
+      color: var(--accent);
+      border-right: 2px solid var(--accent);
+      padding-right: 5px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { border-color: var(--accent); }
+      50% { border-color: transparent; }
+    }
+
+    /* Seções */
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 4rem 1.5rem;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--powerpoint), var(--word));
+      border-radius: 2px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      padding: 1rem 2rem;
+      border-radius: 2rem;
+      border: none;
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .tab-btn:hover {
+      background: rgba(216, 59, 1, 0.2);
+    }
+
+    .tab-btn.active {
+      background: rgba(216, 59, 1, 0.3);
+      border-color: var(--accent);
+    }
+
+    .tab-btn.word.active {
+      background: rgba(43, 87, 151, 0.3);
+      border-color: var(--word);
+    }
+
+    .tab-content {
+      background: rgba(30, 36, 48, 0.8);
+      border-radius: 2rem;
+      padding: 2rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(30, 36, 48, 0.95), rgba(10, 12, 20, 0.95));
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: transform 0.3s ease;
+      border-left: 4px solid;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .ppt-card { border-left-color: var(--powerpoint); }
+    .word-card { border-left-color: var(--word); }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Shortcuts */
+    .shortcuts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .shortcut-item {
+      background: rgba(0,0,0,0.3);
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      font-family: monospace;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .shortcut-key {
+      background: var(--card);
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.3rem;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    /* Simuladores */
+    .slide-sim {
+      background: #2d2d2d;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    .slide-header {
+      background: #3d3d3d;
+      padding: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .slide-content {
+      padding: 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, #1e1e1e, #252525);
+    }
+
+    .word-sim {
+      background: white;
+      color: black;
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    /* Terminal */
+    .terminal {
+      background: #0a0a1a;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      color: #00ffaa;
+      margin: 2rem 0;
+      border: 1px solid rgba(216, 59, 1, 0.2);
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .terminal-dot.red { background: #ff5f56; }
+    .terminal-dot.yellow { background: #ffbd2e; }
+    .terminal-dot.green { background: #27ca3f; }
+
+    /* Progresso */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(30, 36, 48, 0.8);
+      z-index: 1000;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--powerpoint), var(--word));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(216, 59, 1, 0.2);
+    }
+
+    .back-to-top {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: rgba(255, 185, 0, 0.2);
+      border-radius: 2rem;
+      color: var(--accent);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .back-to-top:hover {
+      background: rgba(255, 185, 0, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .glitch { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div id="particles"></div>
+
+  <header>
+    <div class="header-bg"></div>
+    <div class="title-container">
+      <h1 class="glitch">POWERPOINT & WORD<span class="glitch"></span><span class="glitch"></span></h1>
+      <h2 style="font-size: 2rem; margin-top: 0.5rem;">As Ferramentas de Produtividade mais Famosas do Mundo 📊📝</h2>
+    </div>
+    <p>PowerPoint para apresentações impressionantes | Word para documentos profissionais</p>
+    <p style="margin-top: 1rem;">
+      <span class="typed-text" id="typedText"></span>
+    </p>
+  </header>
+
+  <!-- Tabs principais -->
+  <section>
+    <div class="tabs fade-in">
+      <button class="tab-btn active" id="ppt-tab-btn" onclick="showTool('ppt')">📊 PowerPoint</button>
+      <button class="tab-btn word" id="word-tab-btn" onclick="showTool('word')">📝 Word</button>
+    </div>
+
+    <!-- PowerPoint Content -->
+    <div id="ppt-content" class="tab-content">
+      <h2 style="color: var(--powerpoint);">Microsoft PowerPoint</h2>
+      <p>Crie apresentações profissionais com slides, animações e transições.</p>
+
+      <div class="slide-sim">
+        <div class="slide-header">
+          <span>📊 Slide 1 de 3</span>
+          <div>─ □ ✕</div>
+        </div>
+        <div class="slide-content">
+          <h3 style="color: var(--powerpoint);">Título da Apresentação</h3>
+          <p>Subtítulo da apresentação</p>
+          <div style="margin-top: 1rem;">
+            <i class="fas fa-chart-line"></i> <i class="fas fa-image"></i> <i class="fas fa-video"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card ppt-card">
+          <div class="card-icon">🎬</div>
+          <h3>Animações</h3>
+          <p>Efeitos de entrada, ênfase, saída e trajetória para objetos dentro do slide.</p>
+        </div>
+        <div class="card ppt-card">
+          <div class="card-icon">🔄</div>
+          <h3>Transições</h3>
+          <p>Efeitos entre slides: dissolver, empurrar, cortina, etc.</p>
+        </div>
+        <div class="card ppt-card">
+          <div class="card-icon">👑</div>
+          <h3>Slide Mestre</h3>
+          <p>Altera o design de TODOS os slides de uma só vez. Economiza tempo!</p>
+        </div>
+        <div class="card ppt-card">
+          <div class="card-icon">🔗</div>
+          <h3>Hiperlinks</h3>
+          <p>Vincule slides a páginas web, outros slides ou documentos.</p>
+        </div>
+      </div>
+
+      <h3>🎯 Ferramentas do PowerPoint</h3>
+      <div class="grid">
+        <div class="card ppt-card">
+          <h4>WordArt</h4>
+          <p>Texto com formatos e cores especiais</p>
+        </div>
+        <div class="card ppt-card">
+          <h4>SmartArt</h4>
+          <p>Organogramas e fluxogramas</p>
+        </div>
+        <div class="card ppt-card">
+          <h4>Gráficos</h4>
+          <p>Inserir gráficos similares ao Excel</p>
+        </div>
+        <div class="card ppt-card">
+          <h4>Áudio/Vídeo</h4>
+          <p>Inserir mídia na apresentação</p>
+        </div>
+      </div>
+
+      <h3>⌨️ Atalhos do PowerPoint</h3>
+      <div class="shortcuts-grid">
+        <div class="shortcut-item"><span class="shortcut-key">F5</span> Iniciar apresentação</div>
+        <div class="shortcut-item"><span class="shortcut-key">Esc</span> Sair da apresentação</div>
+        <div class="shortcut-item"><span class="shortcut-key">Ctrl + M</span> Novo slide</div>
+        <div class="shortcut-item"><span class="shortcut-key">Ctrl + D</span> Duplicar slide</div>
+        <div class="shortcut-item"><span class="shortcut-key">Alt + F4</span> Fechar programa</div>
+      </div>
+    </div>
+
+    <!-- Word Content -->
+    <div id="word-content" class="tab-content" style="display: none;">
+      <h2 style="color: var(--word);">Microsoft Word</h2>
+      <p>Crie documentos profissionais como cartas, relatórios e currículos.</p>
+
+      <div class="word-sim">
+        <div style="border-bottom: 1px solid #ccc; padding-bottom: 0.5rem; margin-bottom: 1rem;">
+          <i class="fas fa-bold"></i> <i class="fas fa-italic"></i> <i class="fas fa-underline"></i>
+          <span style="margin-left: 1rem;">📄 Arial · 12</span>
+        </div>
+        <div>
+          <p style="margin-bottom: 1rem;"><strong>Documento Profissional</strong></p>
+          <p>Este é um exemplo de texto no Microsoft Word. Você pode formatar com negrito, itálico, sublinhado e muito mais.</p>
+          <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+            <li>Lista com marcadores</li>
+            <li>Organização profissional</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card word-card">
+          <div class="card-icon">✏️</div>
+          <h3>Formatação de Fonte</h3>
+          <p>Negrito (Ctrl+N), Itálico (Ctrl+I), Sublinhado (Ctrl+S), Tamanho, Cor, etc.</p>
+        </div>
+        <div class="card word-card">
+          <div class="card-icon">📐</div>
+          <h3>Formatação de Parágrafo</h3>
+          <p>Alinhamento: esquerda, centralizado, direita, justificado (Ctrl+J)</p>
+        </div>
+        <div class="card word-card">
+          <div class="card-icon">📊</div>
+          <h3>Tabelas</h3>
+          <p>Inserir, mesclar, dividir células, classificar dados</p>
+        </div>
+        <div class="card word-card">
+          <div class="card-icon">📑</div>
+          <h3>Sumário Automático</h3>
+          <p>Crie índices usando estilos de título</p>
+        </div>
+      </div>
+
+      <h3>🖼️ Elementos Gráficos</h3>
+      <div class="grid">
+        <div class="card word-card">
+          <h4>Imagens</h4>
+          <p>Inserir, redimensionar, cortar, aplicar efeitos</p>
+        </div>
+        <div class="card word-card">
+          <h4>SmartArt</h4>
+          <p>Organogramas e fluxogramas</p>
+        </div>
+        <div class="card word-card">
+          <h4>WordArt</h4>
+          <p>Texto estilizado para títulos</p>
+        </div>
+        <div class="card word-card">
+          <h4>Formas</h4>
+          <p>Retângulos, setas, círculos, etc.</p>
+        </div>
+      </div>
+
+      <h3>⌨️ Atalhos do Word</h3>
+      <div class="shortcuts-grid">
+        <div class="shortcut-item"><span class="shortcut-key">Ctrl + N</span> Novo documento</div>
+        <div class="shortcut-item"><span class="shortcut-key">Ctrl + S</span> Salvar</div>
+        <div class="shortcut-item"><span class="shortcut-key">Ctrl + P</span> Imprimir</div>
+        <div class="shortcut-item"><span class="shortcut-key">Ctrl + C</span> Copiar</div>
+        <div class="shortcut-item"><span class="shortcut-key">Ctrl + V</span> Colar</div>
+        <div class="shortcut-item"><span class="shortcut-key">Ctrl + Z</span> Desfazer</div>
+        <div class="shortcut-item"><span class="shortcut-key">Ctrl + L</span> Localizar</div>
+        <div class="shortcut-item"><span class="shortcut-key">Ctrl + U</span> Substituir</div>
+        <div class="shortcut-item"><span class="shortcut-key">F7</span> Ortografia</div>
+        <div class="shortcut-item"><span class="shortcut-key">Ctrl + J</span> Justificar texto</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dicas e Curiosidades -->
+  <section>
+    <h2 class="section-title fade-in">💡 Dicas Rápidas</h2>
+    <div class="terminal fade-in">
+      <div class="terminal-header">
+        <div class="terminal-dot red"></div>
+        <div class="terminal-dot yellow"></div>
+        <div class="terminal-dot green"></div>
+        <span style="margin-left: 1rem;">Dicas de Produtividade</span>
+      </div>
+      <div class="terminal-line">> PowerPoint: F5 inicia a apresentação. Esc sai da apresentação.</div>
+      <div class="terminal-line">> PowerPoint: Ctrl + D duplica o slide selecionado.</div>
+      <div class="terminal-line">> Word: Ctrl + J justifica o texto nas duas margens.</div>
+      <div class="terminal-line">> Word: F7 abre o corretor ortográfico e gramatical.</div>
+      <div class="terminal-line">> Pincel de formatação: copia formatação de um local para outro.</div>
+      <div class="terminal-line">> Slide Mestre: altere o design de todos os slides de uma vez!</div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="max-width: 800px; margin: 0 auto;">
+      <p>📊 <strong>PowerPoint</strong> | 📝 <strong>Word</strong> - As ferramentas de produtividade mais famosas do mundo.</p>
+      <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.7;">
+        Apresentações impressionantes | Documentos profissionais
+      </p>
+      <div style="margin-top: 2rem;">
+        <button class="back-to-top" id="backToTopBtn">↑ Voltar ao início</button>
+      </div>
+      <p style="margin-top: 2rem; font-size: 0.75rem; opacity: 0.5;">
+        Microsoft PowerPoint e Word - Guia de Estudos
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showTool(tool) {
+      const pptContent = document.getElementById('ppt-content');
+      const wordContent = document.getElementById('word-content');
+      const pptBtn = document.getElementById('ppt-tab-btn');
+      const wordBtn = document.getElementById('word-tab-btn');
+      
+      if (tool === 'ppt') {
+        pptContent.style.display = 'block';
+        wordContent.style.display = 'none';
+        pptBtn.classList.add('active');
+        wordBtn.classList.remove('active');
+      } else {
+        pptContent.style.display = 'none';
+        wordContent.style.display = 'block';
+        wordBtn.classList.add('active');
+        pptBtn.classList.remove('active');
+      }
+    }
+
+    function initParticles() {
+      const particlesContainer = document.getElementById('particles');
+      if (!particlesContainer) return;
+      
+      for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        const size = Math.random() * 4 + 1;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.animationDelay = `${Math.random() * 20}s`;
+        particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    function initTypedText() {
+      const texts = [
+        "PowerPoint: apresentações impressionantes!",
+        "Word: documentos profissionais!",
+        "Ctrl+S: salve sempre!",
+        "Slide Mestre: design universal!",
+        "F5 inicia a apresentação!"
+      ];
+      let index = 0;
+      const typedElement = document.getElementById('typedText');
+      if (!typedElement) return;
+      
+      function typeText() {
+        const text = texts[index];
+        typedElement.textContent = '';
+        let charIndex = 0;
+        
+        function typeChar() {
+          if (charIndex < text.length) {
+            typedElement.textContent += text.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeChar, 50);
+          } else {
+            setTimeout(() => deleteText(), 2000);
+          }
+        }
+        
+        function deleteText() {
+          if (typedElement.textContent.length > 0) {
+            typedElement.textContent = typedElement.textContent.slice(0, -1);
+            setTimeout(deleteText, 30);
+          } else {
+            index = (index + 1) % texts.length;
+            setTimeout(typeText, 500);
+          }
+        }
+        typeChar();
+      }
+      typeText();
+    }
+
+    function initScrollAnimations() {
+      const fadeElements = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      fadeElements.forEach(el => observer.observe(el));
+    }
+
+    function initProgressBar() {
+      const progressBar = document.getElementById('progressBar');
+      if (!progressBar) return;
+      
+      window.addEventListener('scroll', () => {
+        const winHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrolled = (window.scrollY / winHeight) * 100;
+        progressBar.style.width = scrolled + '%';
+      });
+    }
+
+    function initBackToTop() {
+      const backBtn = document.getElementById('backToTopBtn');
+      if (backBtn) {
+        backBtn.addEventListener('click', scrollToTop);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initParticles();
+      initTypedText();
+      initScrollAnimations();
+      initProgressBar();
+      initBackToTop();
+    });
+  </script>
+</body>
+</html>
